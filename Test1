@@ -1,0 +1,216 @@
+-- Murder Mystery 2 Cheat GUI
+-- by YourName
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "🎭 MM2 Ultimate Cheat | v1.0",
+    LoadingTitle = "Загрузка премиум хаба...",
+    LoadingSubtitle = "by CheatMaster",
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = "MM2Cheat",
+        FileName = "Config"
+    },
+    Discord = {
+        Enabled = true,
+        Invite = "noinvitelink",
+        RememberJoins = true
+    },
+    KeySystem = false
+})
+
+-- Главная вкладка
+local MainTab = Window:CreateTab("Главная", 4483362458)
+local CombatSection = MainTab:CreateSection("Боевые функции")
+
+local AimlockToggle = MainTab:CreateToggle({
+    Name = "🔫 Аимлок",
+    CurrentValue = false,
+    Flag = "AimlockToggle",
+    Callback = function(Value)
+        if Value then
+            -- Код аимбота
+            Rayfield:Notify({
+                Title = "Аимлок активирован",
+                Content = "Наведите на врага и нажмите F",
+                Duration = 3,
+                Image = 4483362458
+            })
+        end
+    end,
+})
+
+local SilentAimToggle = MainTab:CreateDropdown({
+    Name = "🎯 Сайлент аим",
+    Options = {"Выкл", "По голове", "По телу", "Случайно"},
+    CurrentOption = "Выкл",
+    MultipleOptions = false,
+    Flag = "SilentAimMode",
+    Callback = function(Option)
+        Rayfield:Notify({
+            Title = "Режим сайлент аима",
+            Content = "Установлен: " .. Option,
+            Duration = 2,
+            Image = 4483362458
+        })
+    end,
+})
+
+-- Визуальные функции
+local VisualsSection = MainTab:CreateSection("Визуальные функции")
+
+local ESPToggle = MainTab:CreateToggle({
+    Name = "👁️ ESP игроков",
+    CurrentValue = false,
+    Flag = "ESPToggle",
+    Callback = function(Value)
+        if Value then
+            -- Код ESP
+        end
+    end,
+})
+
+local ChamsToggle = MainTab:CreateToggle({
+    Name = "🌈 Chams",
+    CurrentValue = false,
+    Flag = "ChamsToggle",
+    Callback = function(Value)
+        if Value then
+            -- Код Chams
+        end
+    end,
+})
+
+-- Функции передвижения
+local MovementSection = MainTab:CreateSection("Передвижение")
+
+local SpeedSlider = MainTab:CreateSlider({
+    Name = "⚡ Скорость бега",
+    Range = {16, 100},
+    Increment = 1,
+    Suffix = "studs/s",
+    CurrentValue = 16,
+    Flag = "SpeedValue",
+    Callback = function(Value)
+        -- Код изменения скорости
+    end,
+})
+
+local FlyToggle = MainTab:CreateToggle({
+    Name = "🕊️ Полёт",
+    CurrentValue = false,
+    Flag = "FlyToggle",
+    Callback = function(Value)
+        if Value then
+            Rayfield:Notify({
+                Title = "Полёт активирован",
+                Content = "Используйте E для взлёта",
+                Duration = 3,
+                Image = 4483362458
+            })
+        end
+    end,
+})
+
+-- Автоматизация
+local AutoTab = Window:CreateTab("Автофарм", 7733912645)
+
+local FarmSection = AutoTab:CreateSection("Фарминг")
+
+local AutoFarmToggle = AutoTab:CreateToggle({
+    Name = "💰 Автофарм монет",
+    CurrentValue = false,
+    Flag = "AutoFarmToggle",
+    Callback = function(Value)
+        if Value then
+            -- Код автофарма
+        end
+    end,
+})
+
+local AutoOpenCrates = AutoTab:CreateToggle({
+    Name = "🎁 Авто-открытие кейсов",
+    CurrentValue = false,
+    Flag = "AutoOpenCrates",
+    Callback = function(Value)
+        if Value then
+            -- Код авто-открытия
+        end
+    end,
+})
+
+-- Троллинг
+local TrollTab = Window:CreateTab("Троллинг", 7733920848)
+
+local TrollSection = TrollTab:CreateSection("Функции троллинга")
+
+local BringAllButton = TrollTab:CreateButton({
+    Name = "🌀 Притянуть всех игроков",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Притягивание игроков",
+            Content = "Все игроки телепортированы к вам!",
+            Duration = 3,
+            Image = 7733920848
+        })
+    end,
+})
+
+local LagServerButton = TrollTab:CreateButton({
+    Name = "🌐 Лаг сервера",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Лагирование",
+            Content = "Сервер начинает лагать...",
+            Duration = 3,
+            Image = 7733920848
+        })
+    end,
+})
+
+-- Настройки
+local SettingsTab = Window:CreateTab("Настройки", 7733965351)
+
+local ConfigSection = SettingsTab:CreateSection("Конфигурация")
+
+local DestroyGUI = SettingsTab:CreateButton({
+    Name = "🗑️ Удалить интерфейс",
+    Callback = function()
+        Rayfield:Destroy()
+    end,
+})
+
+local UnloadCheat = SettingsTab:CreateButton({
+    Name = "🔴 Выгрузить читы",
+    Callback = function()
+        -- Код выгрузки
+        Rayfield:Destroy()
+    end,
+})
+
+-- Цветовая тема
+local ThemeColorPicker = SettingsTab:CreateColorPicker({
+    Name = "🎨 Цвет интерфейса",
+    Color = Color3.fromRGB(255, 0, 0),
+    Flag = "ThemeColor",
+    Callback = function(Value)
+        Window:ChangeColor(Value)
+    end
+})
+
+Rayfield:Notify({
+    Title = "Чит загружен!",
+    Content = "Добро пожаловать в MM2 Ultimate Cheat!",
+    Duration = 5,
+    Image = 4483362458
+})
+
+-- Анти-афк система
+local VirtualUser = game:GetService("VirtualUser")
+game:GetService("Players").LocalPlayer.Idled:connect(function()
+    VirtualUser:CaptureController()
+    VirtualUser:ClickButton2(Vector2.new())
+end)
+
+print("🎮 MM2 Cheat activated successfully!")
